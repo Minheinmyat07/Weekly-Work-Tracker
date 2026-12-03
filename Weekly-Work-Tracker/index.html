@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff5f8">
+    <title>My Work Week ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    
+    <head>
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <meta name="theme-color" content="#FFF5F8">
+
+        <meta name="apple-mobile-web-app-capable"
+              content="yes">
+
+        <meta name="apple-mobile-web-app-status-bar-style"
+              content="default">
+
+        <meta name="apple-mobile-web-app-title"
+              content="Work Hours">
+
+        <title>My Work Week ♡</title>
+
+        <link rel="manifest" href="manifest.json">
+
+        <link rel="apple-touch-icon"
+              href="icons/icon-192.png">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+
+    <section class="week-panel">
+        <div class="week-navigation">
+            <button class="nav-btn" onclick="changeWeek(-1)">‹</button>
+            <div class="week-title">
+                <h3 id="weekLabel">This Week</h3>
+                <p id="weekDates"></p>
+            </div>
+            <button class="nav-btn" onclick="changeWeek(1)">›</button>
+        </div>
+
+        <button class="today-btn" onclick="goToCurrentWeek()">
+            Today
+        </button>
+    </section>
+
+    <section class="summary">
+        <div class="summary-card">
+            <p>Total Hours</p>
+            <h2 id="totalHours">0h 0m</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Weekly Salary</p>
+            <h2 id="totalPay">0 KRW</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h3>Weekly Overview ♡</h3>
+        <div id="weeklyOverview"></div>
+    </section>
+
+    <section class="panel">
+        <h3 id="formTitle">Add Daily Shift</h3>
+
+        <form id="shiftForm">
+            <label for="date">Work Date</label>
+            <input type="date" id="date" required>
+
+            <div class="time-grid">
+                <div>
+                    <label for="start">Start Time</label>
+                    <input type="time" id="start" required>
+                </div>
+
+                <div>
+                    <label for="end">End Time</label>
+                    <input type="time" id="end" required>
+                </div>
+            </div>
+
+            <label for="rate">Hourly Rate (KRW)</label>
+            <input type="number" id="rate"
+                   min="1" placeholder="Enter hourly rate" required>
+
+            <p id="durationPreview" class="preview">
+                Shift duration: 0h 0m
+            </p>
+
+            <button type="submit" class="main-btn" id="saveBtn">
+                + Add Shift
+            </button>
+
+            <button type="button" class="cancel-btn hidden"
+                    id="cancelBtn" onclick="cancelEdit()">
+                Cancel Edit
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h3>Daily Records</h3>
+        <div id="history"></div>
+    </section>
+
+    <footer>
+        <p>Made with love ♡</p>
+        <small>Your little work tracker</small>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
