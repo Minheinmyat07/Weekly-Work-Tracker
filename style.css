@@ -1,0 +1,307 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: #FFF5F8;
+    color: #493441;
+    padding: 20px 16px;
+}
+
+.app {
+    max-width: 430px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 25px;
+}
+
+.eyebrow {
+    color: #B16B89;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-top: 7px;
+}
+
+.subtitle {
+    color: #987E8B;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.heart {
+    background: #F8DCE8;
+    color: #C76F94;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+}
+
+.week-panel {
+    background: white;
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.week-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.week-title h3 {
+    font-size: 16px;
+}
+
+.week-title p {
+    font-size: 11px;
+    color: #987E8B;
+    margin-top: 5px;
+}
+
+.nav-btn {
+    border: none;
+    background: #FFF0F5;
+    color: #B65F86;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.today-btn {
+    background: #F9E5ED;
+    color: #B65F86;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.summary-card, .panel {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.summary-card p {
+    color: #987E8B;
+    font-size: 12px;
+}
+
+.summary-card h2 {
+    color: #B65F86;
+    font-size: 19px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.panel {
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    font-size: 16px;
+    margin-bottom: 17px;
+}
+
+.day-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #F5E8EE;
+    font-size: 13px;
+}
+
+.day-name {
+    width: 65px;
+    font-weight: 600;
+}
+
+.day-hours {
+    color: #B65F86;
+    font-weight: bold;
+}
+
+.day-row:last-child {
+    border-bottom: none;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin: 14px 0 7px;
+    color: #735968;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    background: #FFFAFC;
+    border: 1px solid #F0DCE5;
+    border-radius: 11px;
+    font-size: 16px;
+    color: #493441;
+}
+
+input:focus {
+    outline: none;
+    border-color: #D982A7;
+}
+
+.time-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.preview {
+    background: #FFF0F5;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    color: #B65F86;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.main-btn, .cancel-btn {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-btn {
+    background: #D982A7;
+    color: white;
+}
+
+.cancel-btn {
+    background: #F4E8ED;
+    color: #735968;
+}
+
+.hidden {
+    display: none;
+}
+
+.record {
+    padding: 13px 0;
+    border-bottom: 1px solid #F5E8EE;
+}
+
+.record-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.record-time {
+    color: #987E8B;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.record-pay {
+    color: #B65F86;
+    font-weight: bold;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.small-btn {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #FFF0F5;
+    color: #B65F86;
+}
+
+.delete-btn {
+    background: #FCEBEC;
+    color: #C35B69;
+}
+
+.empty {
+    text-align: center;
+    color: #987E8B;
+    padding: 20px 5px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 0;
+    color: #C18BA2;
+}
+
+footer small {
+    display: block;
+    margin-top: 5px;
+    color: #B99BA9;
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .summary-card {
+        padding: 13px;
+    }
+
+    .summary-card h2 {
+        font-size: 16px;
+    }
+}
