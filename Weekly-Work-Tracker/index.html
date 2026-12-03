@@ -4,42 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff5f8">
+
+    <meta name="theme-color" content="#FFF5F8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Work Hours">
+
     <title>My Work Week ♡</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
 <div class="app">
-
-    
-    <head>
-        <meta charset="UTF-8">
-
-        <meta name="viewport"
-              content="width=device-width, initial-scale=1.0">
-
-        <meta name="theme-color" content="#FFF5F8">
-
-        <meta name="apple-mobile-web-app-capable"
-              content="yes">
-
-        <meta name="apple-mobile-web-app-status-bar-style"
-              content="default">
-
-        <meta name="apple-mobile-web-app-title"
-              content="Work Hours">
-
-        <title>My Work Week ♡</title>
-
-        <link rel="manifest" href="manifest.json">
-
-        <link rel="apple-touch-icon"
-              href="icons/icon-192.png">
-
-        <link rel="stylesheet" href="style.css">
-    </head>
-
 
     <section class="week-panel">
         <div class="week-navigation">
@@ -93,8 +72,8 @@
             </div>
 
             <label for="rate">Hourly Rate (KRW)</label>
-            <input type="number" id="rate"
-                   min="1" placeholder="Enter hourly rate" required>
+            <input type="number" id="rate" min="1"
+                   placeholder="Enter hourly rate" required>
 
             <p id="durationPreview" class="preview">
                 Shift duration: 0h 0m
@@ -124,5 +103,6 @@
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
