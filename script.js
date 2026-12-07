@@ -3,9 +3,23 @@
 // WEEKLY WORK HOURS TRACKER
 // ===================================
 
-let shifts = JSON.parse(
-    localStorage.getItem("workShifts")
-) || [];
+function loadShifts() {
+    try {
+        const saved = localStorage.getItem("workShifts");
+
+        if (!saved) return [];
+
+        const data = JSON.parse(saved);
+
+        return Array.isArray(data) ? data : [];
+
+    } catch (error) {
+        console.error("Data loading error:", error);
+        return [];
+    }
+}
+
+let shifts = loadShifts();
 
 let currentWeek = new Date();
 let editingId = null;
