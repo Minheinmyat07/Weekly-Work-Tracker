@@ -179,10 +179,43 @@ input:focus {
     border-color: #D982A7;
 }
 
+
+/* iPhone Time Input Alignment Fix */
+
 .time-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.time-grid > div {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+}
+
+.time-grid input[type="time"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px 6px;
+    font-size: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.panel,
+.panel form {
+    width: 100%;
+    min-width: 0;
+}
+
+.panel input {
+    box-sizing: border-box;
+    max-width: 100%;
 }
 
 .preview {
@@ -306,42 +339,4 @@ footer small {
     }
 }
 
-/* Fix input and border alignment */
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-/* Start Time & End Time */
-.time-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px;
-    width: 100%;
-}
-
-.time-grid > div {
-    min-width: 0;
-}
-
-.time-grid input {
-    width: 100%;
-    min-width: 0;
-    display: block;
-}
-
-/* All form inputs */
-input,
-select,
-textarea {
-    box-sizing: border-box;
-    max-width: 100%;
-}
-
-/* Form sections */
-.panel {
-    width: 100%;
-    min-width: 0;
-}
