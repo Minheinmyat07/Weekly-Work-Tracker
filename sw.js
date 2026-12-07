@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "work-hours-v2";
+const CACHE_NAME = "work-hours-v3";
 const CACHE_PREFIX = "work-hours-";
 
 const APP_FILES = [
@@ -12,7 +12,7 @@ const APP_FILES = [
     "./icons/icon-512.png"
 ];
 
-// Install
+// INSTALL
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -21,58 +21,82 @@ self.addEventListener("install", event => {
     );
 });
 
-// Activate
+// ACTIVATE
 self.addEventListener("activate", event => {
     event.waitUntil(
         caches.keys()
-            .then(keys =>
-                Promise.all(
-                    keys
-                        .filter(key =>
-                            key.startsWith(CACHE_PREFIX) &&
-                            key !== CACHE_NAME
-                        )
-                        .map(key => caches.delete(key))
-                )
-            )
+            .then(keys => Promise.all(
+                keys
+                    .filter(key =>
+                        key.startsWith(CACHE_PREFIX) &&
+                        key !== CACHE_NAME
+                    )
+                    .map(key => caches.delete(key))
+            ))
             .then(() => self.clients.claim())
     );
 });
 
-// Fetch
+// FETCH
 self.addEventListener("fetch", event => {
-    if (event.request.method !== "GET") return;
+    const request = event.request;
 
-    const url = new URL(event.request.url);
+    if (request.method !== "GET") return;
+
+    const url = new URL(request.url);
 
     if (url.origin !== self.location.origin) return;
 
-    event.respondWith(
-        fetch(event.request)
-            .then(response => {
-                if (response.ok) {
-                    const copy = response.clone();
-
-                    caches.open(CACHE_NAME)
-                        .then(cache =>
-                            cache.put(event.request, copy)
+    // HTML navigation: Network first
+    if (request.mode === "navigate") {
+        event.respondWith(
+            fetch(request)
+                .then(response => {
+                    if (response.ok) {
+                        const copy = response.clone();
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache =>
+                                    cache.put("./index.html", copy)
+                                )
                         );
-                }
+                    }
+                    return response;
+                })
+                .catch(async () => {
+                    return await caches.match("./index.html")
+                        || new Response("Offline", {
+                            status: 503
+                        });
+                })
+        );
 
-                return response;
-            })
-            .catch(async () => {
-                const cached = await caches.match(event.request);
+        return;
+    }
 
+    // CSS, JS, images: Cache first
+    event.respondWith(
+        caches.match(request)
+            .then(cached => {
                 if (cached) return cached;
 
-                if (event.request.mode === "navigate") {
-                    return caches.match("./index.html");
-                }
+                return fetch(request).then(response => {
+                    if (response.ok) {
+                        const copy = response.clone();
 
-                return new Response("Offline", {
-                    status: 503
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache =>
+                                    cache.put(request, copy)
+                                )
+                        );
+                    }
+
+                    return response;
                 });
             })
+            .catch(() => new Response("Offline", {
+                status: 503
+            }))
     );
 });
