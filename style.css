@@ -305,3 +305,43 @@ footer small {
         font-size: 16px;
     }
 }
+
+/* Fix input and border alignment */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Start Time & End Time */
+.time-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.time-grid > div {
+    min-width: 0;
+}
+
+.time-grid input {
+    width: 100%;
+    min-width: 0;
+    display: block;
+}
+
+/* All form inputs */
+input,
+select,
+textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+/* Form sections */
+.panel {
+    width: 100%;
+    min-width: 0;
+}
