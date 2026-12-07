@@ -340,3 +340,22 @@ footer small {
 }
 
 
+/* Fix Work Date input width on iPhone */
+
+#shiftForm {
+    width: 100%;
+    min-width: 0;
+}
+
+#date {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    padding: 13px;
+}
+
